@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NYP Apex Esports | Level Up Your Game</title>
+  <style>/* --- CSS Reset & Variables --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-dark: #0a051b;
+  --bg-card: #140d2e;
+  --primary-neon: #a855f7; /* Vibrant purple */
+  --secondary-neon: #ec4899; /* Hot pink accent */
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --font-title: 'Syne', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* --- Navigation --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  position: sticky;
+  top: 0;
+  background-color: rgba(10, 5, 27, 0.9);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+  border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+.logo {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--secondary-neon);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: var(--primary-neon);
+}
+
+.btn-nav {
+  background: linear-gradient(135deg, var(--primary-neon), var(--secondary-neon));
+  padding: 0.5rem 1.2rem;
+  border-radius: 9999px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-nav:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+  color: #fff;
+}
+
+/* --- Hero Section --- */
+.hero {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 1.5rem;
+  position: relative;
+  background: radial-gradient(circle at center, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+}
+
+.hero-badge {
+  background-color: rgba(168, 85, 247, 0.15);
+  border: 1px solid var(--primary-neon);
+  color: #d8b4fe;
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.hero-title {
+  font-family: var(--font-title);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  letter-spacing: -1px;
+}
+
+.text-gradient {
+  background: linear-gradient(to right, var(--primary-neon), var(--secondary-neon));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  max-width: 600px;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+.btn-primary, .btn-secondary {
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-neon), var(--secondary-neon));
+  color: #fff;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(168, 85, 247, 0.5);
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--primary-neon);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 800px;
+  width: 100%;
+}
+
+.stat-card {
+  background-color: var(--bg-card);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(168, 85, 247, 0.1);
+}
+
+.stat-num {
+  display: block;
+  font-family: var(--font-title);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: var(--primary-neon);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* --- Section Layouts --- */
+section {
+  padding: 6rem 1.5rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-header {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.section-tag {
+  color: var(--secondary-neon);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-header h2 {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+}
+
+/* --- About Section --- */
+.about-section {
+  background-color: rgba(20, 13, 46, 0.4);
+}
+
+.about-text {
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 1.25rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* --- Games Section --- */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.game-card {
+  background-color: var(--bg-card);
+  padding: 2.5rem 2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(168, 85, 247, 0.1);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--secondary-neon);
+}
+
+.game-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.game-card h3 {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.game-card p {
+  color: var(--text-muted);
+}
+
+/* --- Glory / Achievements Section --- */
+.glory-timeline {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.timeline-item {
+  background-color: var(--bg-card);
+  padding: 2rem;
+  border-radius: 16px;
+  border-left: 4px solid var(--primary-neon);
+  position: relative;
+}
+
+.timeline-year {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  font-family: var(--font-title);
+  font-weight: 800;
+  color: rgba(168, 85, 247, 0.3);
+  font-size: 2rem;
+}
+
+.timeline-item h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-item p {
+  color: var(--text-muted);
+}
+
+/* --- Contact Section --- */
+.contact-box {
+  background-color: var(--bg-card);
+  border-radius: 24px;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+
+.contact-info {
+  padding: 4rem 3rem;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(236, 72, 153, 0.1));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-info h2 {
+  font-family: var(--font-title);
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.contact-info p {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-icon {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 700;
+  transition: background-color 0.3s ease;
+}
+
+.social-icon:hover {
+  background-color: var(--primary-neon);
+}
+
+.contact-form-container {
+  padding: 4rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.form-group input, .form-group select {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus, .form-group select:focus {
+  outline: none;
+  border-color: var(--primary-neon);
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, var(--primary-neon), var(--secondary-neon));
+  color: #fff;
+  border: none;
+  padding: 1rem;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(168, 85, 247, 0.4);
+}
+
+.success-message {
+  text-align: center;
+  padding: 2rem;
+}
+
+.success-message h3 {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.hidden {
+  display: none;
+}
+
+/* --- Footer --- */
+footer {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  border-top: 1px solid rgba(168, 85, 247, 0.1);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem 1.5rem;
+  }
+  
+  nav {
+    gap: 1rem;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .contact-box {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-info, .contact-form-container {
+    padding: 2.5rem 1.5rem;
+  }
+}
+</style>
+  <!-- Google Fonts for bold, modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="logo">NYP APEX<span>.</span></div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#games">Games</a>
+      <a href="#achievements">Glory</a>
+      <a href="#join" class="btn-nav">Join Crew</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-badge">🔥 NYP'S PREMIER GAMING CCA</div>
+    <h1 class="hero-title">WE DON'T JUST PLAY.<br><span class="text-gradient">WE DOMINATE.</span></h1>
+    <p class="hero-subtitle">Join the ultimate arena where casual gamers become champions. Train, compete, and conquer with NYP Apex Esports.</p>
+    <div class="hero-actions">
+      <a href="#join" class="btn-primary">Claim Your Spot</a>
+      <a href="#games" class="btn-secondary">Explore Games</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-num" id="member-count">250+</span>
+        <span class="stat-label">Active Members</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">12</span>
+        <span class="stat-label">Tournament Wins</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">24/7</span>
+        <span class="stat-label">Discord Action</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">WHO WE ARE</span>
+        <h2>THE APEX VIBE</h2>
+      </div>
+      <p class="about-text">
+        NYP Apex Esports is more than just button-mashing. We are a community of strategists, creators, and competitive spirits. Whether you want to climb the ranks in Valorant, host epic livestreams, or find your ultimate co-op squad, you belong here.
+      </p>
+    </div>
+  </section>
+
+  <!-- Games Section -->
+  <section id="games" class="games-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">OUR ARENAS</span>
+        <h2>CHOOSE YOUR BATTLE</h2>
+      </div>
+      <div class="games-grid">
+        <div class="game-card">
+          <div class="game-icon">🎯</div>
+          <h3>Tactical Shooters</h3>
+          <p>Click heads and execute flawless strategies in Valorant and Overwatch 2.</p>
+        </div>
+        <div class="game-card">
+          <div class="game-icon">🏎️</div>
+          <h3>Sim Racing &amp; Sports</h3>
+          <p>Feel the adrenaline and burn rubber in Rocket League and EA FC.</p>
+        </div>
+        <div class="game-card">
+          <div class="game-icon">⚔️</div>
+          <h3>MOBA &amp; Strategy</h3>
+          <p>Outsmart and outplay your opponents in League of Legends and Mobile Legends.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements Section -->
+  <section id="achievements" class="glory-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">OUR GLORY</span>
+        <h2>HALL OF FAME</h2>
+      </div>
+      <div class="glory-timeline">
+        <div class="timeline-item">
+          <span class="timeline-year">2026</span>
+          <h3>🏆 Campus Legends Champions</h3>
+          <p>Took home the grand trophy in the national collegiate Valorant division.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">2025</span>
+          <h3>🎮 Best CCA Community Award</h3>
+          <p>Recognized for hosting the most engaging campus-wide gaming festivals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Join Section -->
+  <section id="join" class="contact-section">
+    <div class="container">
+      <div class="contact-box">
+        <div class="contact-info">
+          <h2>READY TO LEVEL UP?</h2>
+          <p>Drop us a message to join our Discord server, get trial dates, or ask any questions. The arena is waiting for you!</p>
+          <div class="social-links">
+            <a href="#" class="social-icon">👾 Discord</a>
+            <a href="#" class="social-icon">📸 Instagram</a>
+          </div>
+        </div>
+        <div class="contact-form-container">
+          <form id="join-form" class="contact-form">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" required="" placeholder="e.g. Alex Tan">
+            </div>
+            <div class="form-group">
+              <label for="email">NYP Student Email</label>
+              <input type="email" id="email" required="" placeholder="e.g. alex@student.nyp.edu.sg">
+            </div>
+            <div class="form-group">
+              <label for="game">Favorite Game</label>
+              <select id="game">
+                <option value="valorant">Valorant</option>
+                <option value="mlbb">Mobile Legends</option>
+                <option value="league">League of Legends</option>
+                <option value="other">Other / Casual</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-submit">Send Transmission 🚀</button>
+          </form>
+          <div id="success-message" class="success-message hidden">
+            <h3>🎉 Welcome to the Squad!</h3>
+            <p>We've sent the Discord invite link to your email. Get ready to game!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 NYP Apex Esports Club. Built for champions.</p>
+  </footer>
+
+  <script>document.addEventListener('DOMContentLoaded', () => {
+  const joinForm = document.getElementById('join-form');
+  const successMessage = document.getElementById('success-message');
+  const memberCountEl = document.getElementById('member-count');
+
+  // Handle Form Submission
+  if (joinForm) {
+    joinForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Hide the form with a fade-out effect
+      joinForm.style.display = 'none';
+      
+      // Show the success message
+      successMessage.classList.remove('hidden');
+      
+      // Increment active member counter dynamically as a fun reward!
+      if (memberCountEl) {
+        let currentCount = parseInt(memberCountEl.textContent);
+        if (!isNaN(currentCount)) {
+          memberCountEl.textContent = `${currentCount + 1}+`;
+        }
+      }
+    });
+  }
+});
+</script>
+
+
+</body></html>

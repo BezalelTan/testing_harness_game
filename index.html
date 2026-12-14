@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NYP Apex Esports | Level Up Your Game</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google Fonts for bold, modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="logo">NYP APEX<span>.</span></div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#games">Games</a>
+      <a href="#achievements">Glory</a>
+      <a href="#join" class="btn-nav">Join Crew</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-badge">🔥 NYP'S PREMIER GAMING CCA</div>
+    <h1 class="hero-title">WE DON'T JUST PLAY.<br><span class="text-gradient">WE DOMINATE.</span></h1>
+    <p class="hero-subtitle">Join the ultimate arena where casual gamers become champions. Train, compete, and conquer with NYP Apex Esports.</p>
+    <div class="hero-actions">
+      <a href="#join" class="btn-primary">Claim Your Spot</a>
+      <a href="#games" class="btn-secondary">Explore Games</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-num" id="member-count">250+</span>
+        <span class="stat-label">Active Members</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">12</span>
+        <span class="stat-label">Tournament Wins</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">24/7</span>
+        <span class="stat-label">Discord Action</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">WHO WE ARE</span>
+        <h2>THE APEX VIBE</h2>
+      </div>
+      <p class="about-text">
+        NYP Apex Esports is more than just button-mashing. We are a community of strategists, creators, and competitive spirits. Whether you want to climb the ranks in Valorant, host epic livestreams, or find your ultimate co-op squad, you belong here.
+      </p>
+    </div>
+  </section>
+
+  <!-- Games Section -->
+  <section id="games" class="games-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">OUR ARENAS</span>
+        <h2>CHOOSE YOUR BATTLE</h2>
+      </div>
+      <div class="games-grid">
+        <div class="game-card">
+          <div class="game-icon">🎯</div>
+          <h3>Tactical Shooters</h3>
+          <p>Click heads and execute flawless strategies in Valorant and Overwatch 2.</p>
+        </div>
+        <div class="game-card">
+          <div class="game-icon">🏎️</div>
+          <h3>Sim Racing & Sports</h3>
+          <p>Feel the adrenaline and burn rubber in Rocket League and EA FC.</p>
+        </div>
+        <div class="game-card">
+          <div class="game-icon">⚔️</div>
+          <h3>MOBA & Strategy</h3>
+          <p>Outsmart and outplay your opponents in League of Legends and Mobile Legends.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements Section -->
+  <section id="achievements" class="glory-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">OUR GLORY</span>
+        <h2>HALL OF FAME</h2>
+      </div>
+      <div class="glory-timeline">
+        <div class="timeline-item">
+          <span class="timeline-year">2026</span>
+          <h3>🏆 Campus Legends Champions</h3>
+          <p>Took home the grand trophy in the national collegiate Valorant division.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">2025</span>
+          <h3>🎮 Best CCA Community Award</h3>
+          <p>Recognized for hosting the most engaging campus-wide gaming festivals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Join Section -->
+  <section id="join" class="contact-section">
+    <div class="container">
+      <div class="contact-box">
+        <div class="contact-info">
+          <h2>READY TO LEVEL UP?</h2>
+          <p>Drop us a message to join our Discord server, get trial dates, or ask any questions. The arena is waiting for you!</p>
+          <div class="social-links">
+            <a href="#" class="social-icon">👾 Discord</a>
+            <a href="#" class="social-icon">📸 Instagram</a>
+          </div>
+        </div>
+        <div class="contact-form-container">
+          <form id="join-form" class="contact-form">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" required placeholder="e.g. Alex Tan">
+            </div>
+            <div class="form-group">
+              <label for="email">NYP Student Email</label>
+              <input type="email" id="email" required placeholder="e.g. alex@student.nyp.edu.sg">
+            </div>
+            <div class="form-group">
+              <label for="game">Favorite Game</label>
+              <select id="game">
+                <option value="valorant">Valorant</option>
+                <option value="mlbb">Mobile Legends</option>
+                <option value="league">League of Legends</option>
+                <option value="other">Other / Casual</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-submit">Send Transmission 🚀</button>
+          </form>
+          <div id="success-message" class="success-message hidden">
+            <h3>🎉 Welcome to the Squad!</h3>
+            <p>We've sent the Discord invite link to your email. Get ready to game!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 NYP Apex Esports Club. Built for champions.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
